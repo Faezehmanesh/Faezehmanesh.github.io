@@ -33,6 +33,35 @@
 				--accent: rgba(251, 214, 7, 0.934);
 			}
 
+			/* Small label above a project title, e.g. "Undergraduate project". */
+			.project-tag {
+				display: inline-block;
+				margin-bottom: 1em;
+				padding: 0.2em 0.8em;
+				border: solid 1px var(--accent);
+				border-radius: 1em;
+				color: var(--accent);
+				font-size: 0.7em;
+				font-weight: 600;
+				letter-spacing: 0.15em;
+				text-transform: uppercase;
+			}
+
+			/* Text-only block in the projects list (no image): content spans the full width. */
+			.spotlights > section.text-only > .content {
+				width: 100%;
+				padding-bottom: 2em;
+			}
+
+			.collab-list {
+				list-style: none;
+				padding-left: 0;
+			}
+
+			.collab-list li {
+				margin-bottom: 0.75em;
+			}
+
 			/* Button rows wrap onto a new line instead of pushing the page wider on phones. */
 			ul.actions {
 				flex-wrap: wrap;
@@ -338,6 +367,29 @@
 								</div>
 							</section>
 
+							<!-- collaborations: one <li> per team -->
+							<section id="collaborations" class="text-only">
+								<div class="content">
+									<div class="inner">
+										<header class="major">
+											<h3 class="accent">Collaborations</h3>
+										</header>
+										<ul class="collab-list">
+											<li>
+												<strong><a href="https://kelceydavis33.github.io/SPAM/" target="_blank" rel="noopener">SPAM</a></strong>
+												&mdash; JWST Cycle 4 GO 8559 (PIs: Kelcey Davis &amp; Rebecca L. Larson). NIRCam medium-band imaging of the
+												CEERS field for sharper photometric redshifts, emission-line strengths and star formation histories.
+											</li>
+											<li>
+												<strong><a href="https://beasts-jwst.github.io/overview.html" target="_blank" rel="noopener">BEASTS</a></strong>
+												&mdash; JWST Cycle 1 GO 2659 (PI: John R. Weaver). NIRSpec IFU spectroscopy of the most
+												UV-luminous galaxies at <i>z</i> &sim; 7&ndash;9.
+											</li>
+										</ul>
+									</div>
+								</div>
+							</section>
+
 							<!-- exoplanets -->
 							<section id="exoplanets">
 								<div class="image">
@@ -345,6 +397,7 @@
 								</div>
 								<div class="content">
 									<div class="inner">
+										<span class="project-tag">Undergraduate project</span>
 										<header class="major">
 											<h3 class="accent">Observation of transiting exoplanets</h3>
 										</header>
