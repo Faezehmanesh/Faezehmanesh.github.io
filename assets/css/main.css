@@ -3349,8 +3349,10 @@ input, select, textarea {
 
 		@media screen and (max-width: 480px) {
 
-			#header .logo span {
-				display: none;
+			/* Keep the name visible on phones: it is the only link back to the home page in the toolbar. */
+			#header .logo {
+				font-size: 0.7em;
+				letter-spacing: 0.15em;
 			}
 
 			#header nav a[href="#menu"] {
