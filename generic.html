@@ -9,13 +9,13 @@
 		<title>Faezeh Manesh — Astronomer, UC Riverside</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Faezeh Manesh is a PhD student in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST and ground-based telescopes." />
+		<meta name="description" content="Faezeh Manesh is a PhD candidate in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST and ground-based telescopes." />
 		<meta name="author" content="Faezeh Manesh" />
 
 		<!-- TODO: replace the two URLs below with your real site address once it is live. -->
 		<meta property="og:type" content="profile" />
 		<meta property="og:title" content="Faezeh Manesh — Astronomer, UC Riverside" />
-		<meta property="og:description" content="PhD student in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST." />
+		<meta property="og:description" content="PhD candidate in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST." />
 		<meta property="og:url" content="https://faezehakhlaghimanesh.github.io/" />
 		<meta property="og:image" content="https://faezehakhlaghimanesh.github.io/images/pic07.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
@@ -31,6 +31,12 @@
 				  Change it here and it changes everywhere on the page.
 				*/
 				--accent: rgba(251, 214, 7, 0.934);
+			}
+
+			/* Toolbar after scrolling past the banner: same deep-field image as the home page, with a light tint. */
+			#header:not(.alt) {
+				background: linear-gradient(rgba(36, 41, 67, 0.45), rgba(36, 41, 67, 0.45)),
+					url('images/banner_bg.jpg') center / cover;
 			}
 
 			.accent,
@@ -73,6 +79,13 @@
 				margin-bottom: 0.75em;
 			}
 
+			/* Talk venue on its own line, smaller and muted. */
+			.talk-list .venue {
+				display: block;
+				font-size: 0.85em;
+				opacity: 0.7;
+			}
+
 			/* Collapsible lists (talks, publications): "Show all" / "Show fewer" toggle. */
 			.pub-list summary {
 				cursor: pointer;
@@ -91,6 +104,34 @@
 
 			.pub-list details[open] .less {
 				display: inline;
+			}
+
+			/*
+			  Contact + footer share one background: the banner's deep-field image,
+			  dimmed so the small text stays readable. The wrapper div breaks the
+			  template's "#wrapper > * > .inner" padding rule, so it is repeated here.
+			*/
+			.page-end {
+				background: linear-gradient(rgba(36, 41, 67, 0.6), rgba(36, 41, 67, 0.6)),
+					url('images/banner_bg.jpg') center / cover;
+			}
+
+			.page-end #contact {
+				border-bottom: 0;
+			}
+
+			.page-end > * > .inner {
+				padding: 4em 0 2em 0;
+				margin: 0 auto;
+				max-width: 65em;
+				width: calc(100% - 6em);
+			}
+
+			@media screen and (max-width: 736px) {
+				.page-end > * > .inner {
+					padding: 3em 0 1em 0;
+					width: calc(100% - 3em);
+				}
 			}
 
 			/* Contact: Email, Address and social links side by side in one row. */
@@ -180,7 +221,7 @@
 							<h1>Faezeh Manesh</h1>
 						</header>
 						<div class="content">
-							<p>PhD student in Physics and Astronomy at UC Riverside, studying how galaxies grew in the first billion years after the Big Bang.</p>
+							<p>PhD candidate in Physics and Astronomy at UC Riverside, studying how galaxies grew in the first billion years after the Big Bang.</p>
 						</div>
 					</div>
 				</section>
@@ -196,7 +237,7 @@
 									<h2>Research</h2>
 								</header>
 								<p style="text-align: justify;">
-									I am a PhD student in the Department of Physics and Astronomy at UC Riverside, where I began my studies
+									I am a PhD candidate in the Department of Physics and Astronomy at UC Riverside, where I began my studies
 									in 2023, supervised by Dr. Brian Siana and co-supervised by Dr. John R. Weaver. My research focuses on
 									how galaxies formed and evolved in the early Universe, a period that remains largely unexplored. I combine
 									observations from space- and ground-based telescopes with computational tools to investigate how these
@@ -244,11 +285,17 @@
 										<i>M</i><sub>&#9733;</sub> &sim; 10<sup>7</sup>&nbsp;<i>M</i><sub>&#9737;</sub>. Comparing H&alpha; with rest-frame UV
 										emission, which trace star formation over roughly 10 and 100 Myr, provides tentative evidence that
 										dwarf galaxies become increasingly bursty from the local Universe out to <i>z</i> &gt; 0.5. (Check out
+										<a href="https://arxiv.org/abs/2504.00823" target="_blank" rel="noopener">Watson et al. 2025</a>
+										for more details on the data,
 										<a href="https://www.aanda.org/articles/aa/pdf/2026/10/aa61386-26.pdf" target="_blank" rel="noopener">Watson et al. 2026</a>
-										for more details on the data.)
+										for spatially resolved nebular-stellar reddening, and
+										<a href="https://arxiv.org/abs/2612.04504" target="_blank" rel="noopener">Kim et al. 2026</a>
+										for the ionizing photon production efficiency, &xi;<sub>ion</sub>, of the sample.)
 										</p>
 										<ul class="actions">
-											<li><a href="https://www.aanda.org/articles/aa/pdf/2026/10/aa61386-26.pdf" class="button" target="_blank" rel="noopener">Read data paper</a></li>
+											<li><a href="https://arxiv.org/abs/2504.00823" class="button" target="_blank" rel="noopener">Read data paper</a></li>
+											<li><a href="https://www.aanda.org/articles/aa/pdf/2026/10/aa61386-26.pdf" class="button" target="_blank" rel="noopener">Read about reddening</a></li>
+											<li><a href="https://arxiv.org/abs/2612.04504" class="button" target="_blank" rel="noopener">Read about &xi;<sub>ion</sub></a></li>
 										</ul>
 									</div>
 								</div>
@@ -312,30 +359,38 @@
 									<h2>Talks &amp; posters</h2>
 								</header>
 								<p>
-									Aug. 2026 &mdash; <strong class="accent">Talk</strong>. <em>Constraining Star-Formation Burstiness in Lensed Dwarf Galaxies at <i>z</i> = 0.5&ndash;2.3 with HST and GLASS-JWST/NIRISS</em>. Greater IPAC Science Symposium, Pasadena, CA.
+									Aug. 2026 &mdash; <strong class="accent">Talk</strong>. <em>Constraining Star-Formation Burstiness in Lensed Dwarf Galaxies at <i>z</i> = 0.5&ndash;2.3 with HST and GLASS-JWST/NIRISS</em>.
+									<span class="venue"><a href="https://conference.ipac.caltech.edu/giss2025/" target="_blank" rel="noopener">Greater IPAC Science Symposium</a>, Pasadena, CA.</span>
 								</p>
 								<p>
-									Aug. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Constraining Star-Formation Burstiness in Lensed Dwarf Galaxies at <i>z</i> = 0.5&ndash;2.3 with HST and GLASS-JWST/NIRISS</em>. Surveying the Universe in 4D, Space Telescope Science Institute, Baltimore, MD.
+									Aug. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Constraining Star-Formation Burstiness in Lensed Dwarf Galaxies at <i>z</i> = 0.5&ndash;2.3 with HST and GLASS-JWST/NIRISS</em>.
+									<span class="venue"><a href="https://www.stsci.edu/contents/events/stsci/2026/august/surveying-the-universe-in-4d-beating-cosmic-variance-with-wide-field-slitless-spectroscopy-from-hst" target="_blank" rel="noopener">Surveying the Universe in 4D</a>, Space Telescope Science Institute, Baltimore, MD.</span>
 								</p>
 								<p>
-									Jun. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Massive galaxy growth in action: A major merger at <i>z</i> = 7.7</em>. 248th Meeting of the American Astronomical Society, Pasadena, CA.
+									Jun. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Massive galaxy growth in action: A major merger at <i>z</i> = 7.7</em>.
+									<span class="venue">248th Meeting of the American Astronomical Society, Pasadena, CA.</span>
 								</p>
 								<details>
 									<summary><span class="more">Show all 8</span><span class="less">Show fewer</span></summary>
 									<p>
-										Mar. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Massive galaxy growth in action: A major merger at <i>z</i> = 7.7</em>. Aspen meeting, Aspen, CO. <strong class="accent">Martin and Beate Block Award</strong>
+										Mar. 2026 &mdash; <strong class="accent">Poster</strong>. <em>Massive galaxy growth in action: A major merger at <i>z</i> = 7.7</em>.
+										<span class="venue"><a href="https://astro.ufl.edu/aspen-first-billion-years/" target="_blank" rel="noopener">The First Billion Years: 5 Questions in 5 Days</a>, Aspen, CO.</span> <strong class="accent">Martin and Beate Block Award</strong>
 									</p>
 									<p>
-										Oct. 2025 &mdash; <strong class="accent">Conference talk</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>. Infrared Spectroscopy from Space, IPAC, Pasadena, CA.
+										Oct. 2025 &mdash; <strong class="accent">Conference talk</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>.
+										<span class="venue"><a href="https://conference.ipac.caltech.edu/IRSpaceSpectroscopy/page/10/" target="_blank" rel="noopener">Infrared Spectroscopy from Space</a>, IPAC, Pasadena, CA.</span>
 									</p>
 									<p>
-										Aug. 2025 &mdash; <strong class="accent">Poster</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>. Santa Cruz Galaxy Workshop, Santa Cruz, CA.
+										Aug. 2025 &mdash; <strong class="accent">Poster</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>.
+										<span class="venue">Santa Cruz Galaxy Workshop, Santa Cruz, CA.</span>
 									</p>
 									<p>
-										Jan. 2025 &mdash; <strong class="accent">Conference talk</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>. 245th Meeting of the American Astronomical Society, National Harbor, MD.
+										Jan. 2025 &mdash; <strong class="accent">Conference talk</strong>. <em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>.
+										<span class="venue">245th Meeting of the American Astronomical Society, National Harbor, MD.</span>
 									</p>
 									<p>
-										Jan. 2023 &mdash; <strong class="accent">Seminar</strong>. <em>Observation of Transiting Exoplanet with Small Telescopes</em>. Institute for Research in Fundamental Sciences (IPM), Tehran.
+										Jan. 2023 &mdash; <strong class="accent">Seminar</strong>. <em>Observation of Transiting Exoplanet with Small Telescopes</em>.
+										<span class="venue">Institute for Research in Fundamental Sciences (IPM), Tehran.</span>
 									</p>
 								</details>
 							</div>
@@ -359,25 +414,29 @@
 									<em>Unveiling Fast-Forming Galaxies at Cosmic Dawn</em>.
 								</p>
 								<p>
-									[2] Larson, R. L., et al. (incl. <strong>Manesh, F.</strong>), 2026.
-									<em><a href="https://arxiv.org/abs/2610.35570" target="_blank" rel="noopener">SPAM: Survey Overview and JWST/NIRCam Multi-Band Photometry Catalog</a></em>.
+									[2] Kim, K. J., et al. (incl. <strong>Manesh, F.</strong>), 2026.
+									<em><a href="https://arxiv.org/abs/2612.04504" target="_blank" rel="noopener">Directly Measured Evidence for the Ionizing Production Efficiency of Galaxies at 0.5 &lt; z &lt; 2.4: Increased Efficiency in Low-Mass, Blue-UV Galaxies</a></em>.
 								</p>
 								<p>
-									[3] Petric, A., et al. (incl. <strong>Manesh, F.</strong>), 2026.
-									<em><a href="https://arxiv.org/abs/2609.23148" target="_blank" rel="noopener">Surveying the Universe in 4D: Beating Cosmic Variance with Wide-Field Slitless Spectroscopy from HST, JWST, Euclid, Roman, and Beyond</a></em>.
+									[3] Larson, R. L., et al. (incl. <strong>Manesh, F.</strong>), 2026.
+									<em><a href="https://arxiv.org/abs/2610.35570" target="_blank" rel="noopener">SPAM: Survey Overview and JWST/NIRCam Multi-Band Photometry Catalog</a></em>.
 								</p>
 								<details>
-									<summary><span class="more">Show all 6</span><span class="less">Show fewer</span></summary>
+									<summary><span class="more">Show all 7</span><span class="less">Show fewer</span></summary>
 									<p>
-										[4] Watson, P. J., et al. (incl. <strong>Manesh, F.</strong>), 2026.
+										[4] Petric, A., et al. (incl. <strong>Manesh, F.</strong>), 2026.
+										<em><a href="https://arxiv.org/abs/2609.23148" target="_blank" rel="noopener">Surveying the Universe in 4D: Beating Cosmic Variance with Wide-Field Slitless Spectroscopy from HST, JWST, Euclid, Roman, and Beyond</a></em>.
+									</p>
+									<p>
+										[5] Watson, P. J., et al. (incl. <strong>Manesh, F.</strong>), 2026.
 										<em><a href="https://arxiv.org/abs/2606.12249" target="_blank" rel="noopener">Spatially Resolved Nebular-Stellar Reddening with JWST/NIRISS</a></em>.
 									</p>
 									<p>
-										[5] de la Vega, A., et al. (incl. <strong>Manesh, F.</strong>), 2025.
+										[6] de la Vega, A., et al. (incl. <strong>Manesh, F.</strong>), 2025.
 										<em><a href="https://arxiv.org/abs/2508.14972" target="_blank" rel="noopener">The Fraction of Clumpy Galaxies in JWST Surveys over 2 &lt; z &lt; 12</a></em>.
 									</p>
 									<p>
-										[6] Taamoli, S., et al. (incl. <strong>Manesh, F.</strong>), 2024.
+										[7] Taamoli, S., et al. (incl. <strong>Manesh, F.</strong>), 2024.
 										<em><a href="https://arxiv.org/abs/2411.09522" target="_blank" rel="noopener">COSMOS2020: Disentangling the Role of Mass and Environment in Star Formation Activity of Galaxies at 0.4 &lt; z &lt; 4</a></em>.
 									</p>
 								</details>
@@ -548,6 +607,8 @@
 
 				</div>
 
+			<!-- Contact + footer: one shared background -->
+			<div class="page-end">
 			<!-- Contact -->
 				<section id="contact">
 					<div class="inner">
@@ -556,6 +617,7 @@
 								<div class="contact-method">
 									<span class="icon solid alt fa-envelope" aria-hidden="true"></span>
 									<h3>Email</h3>
+									<a href="mailto:fakhl001@ucr.edu">fakhl001@ucr.edu</a><br />
 									<a href="mailto:faezeh.akhlaghimanesh@gmail.com">faezeh.akhlaghimanesh@gmail.com</a>
 								</div>
 							</section>
@@ -594,6 +656,7 @@
 						</ul>
 					</div>
 				</footer>
+			</div>
 
 		</div>
 

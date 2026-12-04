@@ -9,13 +9,13 @@
 		<title>Faezeh Manesh — Astronomer, UC Riverside</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Faezeh Manesh is a PhD student in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST and ground-based telescopes." />
+		<meta name="description" content="Faezeh Manesh is a PhD candidate in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST and ground-based telescopes." />
 		<meta name="author" content="Faezeh Manesh" />
 
 		<!-- TODO: replace the URLs below with your real site address once it is live. -->
 		<meta property="og:type" content="profile" />
 		<meta property="og:title" content="Faezeh Manesh — Astronomer, UC Riverside" />
-		<meta property="og:description" content="PhD student in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST." />
+		<meta property="og:description" content="PhD candidate in Physics and Astronomy at UC Riverside, studying galaxy evolution at high redshift with JWST." />
 		<meta property="og:url" content="https://faezehakhlaghimanesh.github.io/" />
 		<meta property="og:image" content="https://faezehakhlaghimanesh.github.io/images/lick_prof.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
@@ -35,6 +35,7 @@
 				min-height: 90vh;
 				padding: 4rem 2rem;
 				background-color: #1f2337;
+				background-image: url('images/banner_bg.jpg');
 				background-size: cover;
 				background-position: center;
 				display: flex;
@@ -42,22 +43,6 @@
 				align-items: center;
 				flex-direction: column;
 			}
-
-			/*
-			  The old background-image pointed at assets/images/your-background-image.jpg,
-			  the template's placeholder filename, which does not exist — so the banner
-			  rendered as a flat dark block. To use a real photo, add it to /images and
-			  uncomment the two rules below.
-
-			  #banner { background-image: url('images/your-photo.jpg'); }
-			  #banner:before {
-			      content: '';
-			      position: absolute;
-			      inset: 0;
-			      background: rgba(0, 0, 0, 0.5);
-			      z-index: 1;
-			  }
-			*/
 
 			/* Photo on the left, greeting on the right; stacks on small screens. */
 			#banner .inner {
@@ -102,6 +87,34 @@
 					flex-basis: 33.3333%;
 					min-height: 20em;
 					padding: 3em 2.5em;
+				}
+			}
+
+			/*
+			  Contact + footer share one background: the banner's deep-field image,
+			  dimmed so the small text stays readable. The wrapper div breaks the
+			  template's "#wrapper > * > .inner" padding rule, so it is repeated here.
+			*/
+			.page-end {
+				background: linear-gradient(rgba(36, 41, 67, 0.6), rgba(36, 41, 67, 0.6)),
+					url('images/banner_bg.jpg') center / cover;
+			}
+
+			.page-end #contact {
+				border-bottom: 0;
+			}
+
+			.page-end > * > .inner {
+				padding: 4em 0 2em 0;
+				margin: 0 auto;
+				max-width: 65em;
+				width: calc(100% - 6em);
+			}
+
+			@media screen and (max-width: 736px) {
+				.page-end > * > .inner {
+					padding: 3em 0 1em 0;
+					width: calc(100% - 3em);
 				}
 			}
 
@@ -189,7 +202,8 @@
 									<h1>Hi! I'm Faezeh Manesh!</h1>
 								</header>
 								<div class="content">
-									<p>If you're curious about me and my research, you've come to the right place!</p>
+									<p>I am a PhD candidate in the Department of Physics and Astronomy at UC Riverside.<br />
+									If you're curious about me and my research, you've come to the right place!</p>
 									<ul class="actions">
 										<li><a href="#one" class="button next scrolly">Take a look</a></li>
 									</ul>
@@ -258,6 +272,8 @@
 
 					</div>
 
+				<!-- Contact + footer: one shared background -->
+				<div class="page-end">
 				<!-- Contact -->
 					<section id="contact">
 						<div class="inner">
@@ -304,6 +320,7 @@
 							</ul>
 						</div>
 					</footer>
+				</div>
 
 			</div>
 
